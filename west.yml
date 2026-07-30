@@ -1,0 +1,24 @@
+manifest:
+  version: "0.13"
+
+  remotes:
+    - name: autocard
+      url-base: https://github.com/autorunify
+    - name: nrf
+      url-base: https://github.com/nrfconnect
+
+  defaults:
+    remote: autocard
+
+  projects:
+    - name: nrf
+      repo-path: sdk-nrf
+      path: nrf
+      remote: nrf
+      revision: f78eee5544487bed280f351aed6bdace4c242d9e
+      west-commands: scripts/west-commands.yml
+      import: true
+      clone-depth: 1
+
+  self:
+    path: autocard

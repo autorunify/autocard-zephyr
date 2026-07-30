@@ -1,0 +1,43 @@
+board:
+  name: nrf54lxx
+  full_name: AutoCard nRF54Lxx
+  vendor: autorunify
+  socs:
+    - name: nrf54l15
+      variants:
+        - name: xip
+          cpucluster: cpuflpr
+        - name: ns
+          cpucluster: cpuapp
+runners:
+  run_once:
+    '--recover':
+      - runners:
+          - pyocd
+        run: first
+        groups:
+          - boards:
+              - nrf54lxx/nrf54l15/cpuapp
+              - nrf54lxx/nrf54l15/cpuapp/ns
+              - nrf54lxx/nrf54l15/cpuflpr
+              - nrf54lxx/nrf54l15/cpuflpr/xip
+    '--erase':
+      - runners:
+          - pyocd
+        run: first
+        groups:
+          - boards:
+              - nrf54lxx/nrf54l15/cpuapp
+              - nrf54lxx/nrf54l15/cpuapp/ns
+              - nrf54lxx/nrf54l15/cpuflpr
+              - nrf54lxx/nrf54l15/cpuflpr/xip
+    '--reset':
+      - runners:
+          - pyocd
+        run: last
+        groups:
+          - boards:
+              - nrf54lxx/nrf54l15/cpuapp
+              - nrf54lxx/nrf54l15/cpuapp/ns
+              - nrf54lxx/nrf54l15/cpuflpr
+              - nrf54lxx/nrf54l15/cpuflpr/xip
