@@ -50,10 +50,10 @@
             };
 
             npm1300_buck2: BUCK2 {
-                regulator-min-microvolt = <1000000>;
+                regulator-min-microvolt = <3300000>;
                 regulator-max-microvolt = <3300000>;
                 regulator-init-microvolt = <3300000>;
-                soft-start-microamp = <25000>;
+                regulator-boot-on;
                 regulator-always-on;
                 regulator-initial-mode = <NPM13XX_BUCK_MODE_AUTO>;
             };
