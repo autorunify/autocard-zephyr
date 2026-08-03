@@ -1,0 +1,3 @@
+&npm1300_ldo1 {
+	regulator-initial-mode = <NPM13XX_LDSW_MODE_LDSW>;
+};
