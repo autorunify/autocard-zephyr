@@ -7,6 +7,19 @@
 #include <zephyr/dt-bindings/regulator/npm13xx.h>
 #include "nrf54lxx_nrf54l15_pinctrl.dtsi"
 
+/ {
+    me2107_regulator: me2107 {
+        compatible = "regulator-fixed";
+        regulator-name = "5V DC/DC";
+        regulator-min-microvolt = <5000000>;
+        regulator-max-microvolt = <5000000>;
+        regulator-boot-off;
+        status = "okay";
+
+        enable-gpios = <&gpio2 6 GPIO_ACTIVE_HIGH>;
+    };
+};
+
 &uart00 {
     status = "okay";
     pinctrl-0 = <&uart00_default>;

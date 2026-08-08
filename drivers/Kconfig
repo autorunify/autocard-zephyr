@@ -1,0 +1,5 @@
+# drivers configuration options
+
+# zephyr-keep-sorted-start
+rsource "sensor/hp10m/Kconfig"
+# zephyr-keep-sorted-stop

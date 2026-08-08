@@ -1,0 +1,11 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+&i2c30{
+    sensor_hp10m: hp10m@6d {
+        compatible = "autocard,hp10m";
+        reg = <0x6d>;
+        status = "okay";
+
+        pd-gpios = <&gpio2 0 GPIO_PULL_UP>;
+    };
+};

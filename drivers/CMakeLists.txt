@@ -1,0 +1,1 @@
+add_subdirectory_ifdef(CONFIG_AUTOCARD_SENSOR_HP10M sensor/hp10m)

@@ -1,0 +1,5 @@
+# Kconfig file for AutoCard Modules
+
+menu "AutoCard Drivers"
+rsource "drivers/Kconfig"
+endmenu

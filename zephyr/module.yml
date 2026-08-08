@@ -1,5 +1,9 @@
+name: autocard
 build:
+  cmake: .
   settings:
     board_root: .
+    dts_root: .
+  kconfig: Kconfig
 samples:
   - samples

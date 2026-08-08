@@ -1,0 +1,7 @@
+config AUTOCARD_SENSOR_HP10M
+	bool "HP10M driver"
+	default y
+	depends on DT_HAS_AUTOCARD_HP10M_ENABLED
+	select I2C
+	help
+	  Enable HP10M driver.

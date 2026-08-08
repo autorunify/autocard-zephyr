@@ -1,0 +1,13 @@
+description: HP10M properties
+
+compatible: "autocard,hp10m"
+
+include: i2c-device.yaml
+
+properties:
+  reg:
+    required: true
+
+  pd-gpios:
+    type: phandle-array
+    description: sensor power down pin for host output
