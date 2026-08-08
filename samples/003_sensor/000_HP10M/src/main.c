@@ -40,7 +40,7 @@ int main(void) {
       continue;
     }
 
-    LOG_INF("PRESS %d.%03d", val.val1, val.val2);
+    LOG_INF("PRESS %lld", sensor_value_to_milli(&val));
 
     err = sensor_channel_get(HP10M, SENSOR_CHAN_HP10M_RANGEH, &val);
     if (err < 0) {
@@ -48,7 +48,7 @@ int main(void) {
       continue;
     }
 
-    LOG_INF("RANGEH %d.%03d", val.val1, val.val2);
+    LOG_INF("RANGEH %lld", sensor_value_to_milli(&val));
 
     err = sensor_channel_get(HP10M, SENSOR_CHAN_HP10M_RANGEL, &val);
     if (err < 0) {
@@ -56,7 +56,7 @@ int main(void) {
       continue;
     }
 
-    LOG_INF("RANGEL %d.%03d", val.val1, val.val2);
+    LOG_INF("RANGEL %lld", sensor_value_to_milli(&val));
   }
 
   // err = sensor_channel_get(HP10M,)

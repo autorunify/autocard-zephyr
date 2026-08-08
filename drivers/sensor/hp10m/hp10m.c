@@ -8,6 +8,7 @@
 #include <zephyr/kernel.h>
 #include <zephyr/logging/log.h>
 #include <zephyr/pm/device.h>
+#include <zephyr/pm/device_runtime.h>
 
 struct sensor_hp10m_config {
   struct i2c_dt_spec i2c;
@@ -23,14 +24,32 @@ struct sensor_hp10m_data {
 
 LOG_MODULE_REGISTER(HP10M, CONFIG_SENSOR_LOG_LEVEL);
 
-static void sensor_hp10m_wakeup(const struct gpio_dt_spec* pd, int v) {
-  if (pd->port != NULL) {
-    gpio_pin_set_dt(pd, v);
-    if (v) {
-      k_sleep(K_MSEC(5));
-    }
+#ifdef CONFIG_PM_DEVICE
+static int pm_hp10m_action(const struct device* dev,
+                           enum pm_device_action action) {
+  const struct sensor_hp10m_config* config = dev->config;
+
+  LOG_DBG("ACTION: %d %s", action, dev->name);
+
+  if (config->pd.port == NULL) {
+    return 0;
   }
+
+  switch (action) {
+    case PM_DEVICE_ACTION_SUSPEND:
+      gpio_pin_set_dt(&config->pd, 0);
+      break;
+    case PM_DEVICE_ACTION_RESUME:
+      gpio_pin_set_dt(&config->pd, 1);
+      k_sleep(K_MSEC(5));
+      break;
+    default:
+      return -ENOTSUP;
+  }
+
+  return 0;
 }
+#endif
 
 static int sensor_hp10m_sample_fetch(const struct device* dev,
                                      enum sensor_channel chan) {
@@ -50,12 +69,13 @@ static int sensor_hp10m_sample_fetch(const struct device* dev,
     return -ENOTSUP;
   }
 
-  sensor_hp10m_wakeup(&config->pd, 1);
+  err = pm_device_runtime_get(dev);
+  if (err < 0) return err;
 
   memset(buff, 0, sizeof(buff));
   err = i2c_write_read_dt(&config->i2c, &addr, 1, buff, rlen);
 
-  sensor_hp10m_wakeup(&config->pd, 0);
+  pm_device_runtime_put(dev);
   if (err < 0) return err;
 
   uint8_t* bptr = buff;
@@ -83,19 +103,18 @@ static int sensor_hp10m_channel_get(const struct device* dev,
                                     struct sensor_value* valp) {
   struct sensor_hp10m_data* data = dev->data;
 
+  memset(valp, 0, sizeof(struct sensor_value));
+
   if (chan == (enum sensor_channel)SENSOR_CHAN_HP10M_PRESS) {
-    valp->val1 = (int32_t)data->press_value;
-    valp->val2 = (int32_t)((data->press_value - valp->val1) * 1000);
+    sensor_value_from_milli(valp, (int64_t)(data->press_value * 1000));
   }
 
   if (chan == (enum sensor_channel)SENSOR_CHAN_HP10M_RANGEH) {
-    valp->val1 = (int32_t)data->press_rangeH;
-    valp->val2 = (int32_t)((data->press_rangeH - valp->val1) * 1000);
+    sensor_value_from_milli(valp, (int64_t)(data->press_rangeH * 1000));
   }
 
   if (chan == (enum sensor_channel)SENSOR_CHAN_HP10M_RANGEL) {
-    valp->val1 = (int32_t)data->press_rangeL;
-    valp->val2 = (int32_t)((data->press_rangeL - valp->val1) * 1000);
+    sensor_value_from_milli(valp, (int64_t)(data->press_rangeL * 1000));
   }
 
   return 0;
@@ -126,9 +145,9 @@ static int sensor_hp10m_init(const struct device* dev) {
     }
   }
 
-  LOG_DBG("Device setup complete");
+  LOG_DBG("Device setup complete.");
 
-  sensor_hp10m_wakeup(&config->pd, 1);
+  pm_hp10m_action(dev, PM_DEVICE_ACTION_RESUME);
 
   uint8_t addr;
   uint8_t buff[5];
@@ -136,11 +155,11 @@ static int sensor_hp10m_init(const struct device* dev) {
   addr = 0xC5;
   memset(buff, 0, sizeof(buff));
   err = i2c_write_read_dt(&config->i2c, &addr, 1, buff, 4);
-  if (err < 0) goto onerror;
+  if (err < 0) return err;
 
   addr = 0xCF;
   err = i2c_write_read_dt(&config->i2c, &addr, 1, buff + 4, 1);
-  if (err < 0) goto onerror;
+  if (err < 0) return err;
 
   data->press_dot = (buff[4] >> 5) & 0x07;
   LOG_DBG("press_dot:%d", data->press_dot);
@@ -155,18 +174,8 @@ static int sensor_hp10m_init(const struct device* dev) {
 
   LOG_DBG("Driver init complete.");
 
-onerror:
-  sensor_hp10m_wakeup(&config->pd, 0);
-  return err;
-}
-
-#ifdef CONFIG_PM_DEVICE
-static int pm_hp10m_action(const struct device* dev,
-                           enum pm_device_action action) {
-  LOG_INF("pm_hp10m_action");
   return 0;
 }
-#endif
 
 static DEVICE_API(sensor, hp10m_driver_api) = {
     .sample_fetch = sensor_hp10m_sample_fetch,
@@ -181,7 +190,7 @@ static DEVICE_API(sensor, hp10m_driver_api) = {
       .pd = GPIO_DT_SPEC_INST_GET_OR(n, pd_gpios, {0}),                        \
   };                                                                           \
                                                                                \
-  PM_DEVICE_DT_INST_DEFINE(n, sensor_hp10m_init);                              \
+  PM_DEVICE_DT_INST_DEFINE(n, pm_hp10m_action);                                \
   SENSOR_DEVICE_DT_INST_DEFINE(n, sensor_hp10m_init, PM_DEVICE_DT_INST_GET(n), \
                                &sensor_hp10m_data##n, &sensor_hp10m_config##n, \
                                POST_KERNEL, CONFIG_SENSOR_INIT_PRIORITY,       \

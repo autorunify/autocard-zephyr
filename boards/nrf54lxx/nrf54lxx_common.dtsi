@@ -41,6 +41,7 @@
         host-int-gpios = <&gpio0 2 GPIO_ACTIVE_HIGH>;
         pmic-int-pin = <4>;
         ship-to-active-time-ms = <3008>;
+        long-press-reset = "disabled";
         status = "okay";
 
         npm1300_gpio: gpios {
