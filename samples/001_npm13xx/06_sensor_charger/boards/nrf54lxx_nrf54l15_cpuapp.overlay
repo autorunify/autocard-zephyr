@@ -1,0 +1,3 @@
+&npm1300_charger {
+    vbus-limit-microamp = <500000>;
+};

@@ -147,7 +147,9 @@ static int sensor_hp10m_init(const struct device* dev) {
 
   LOG_DBG("Device setup complete.");
 
-  pm_hp10m_action(dev, PM_DEVICE_ACTION_RESUME);
+  pm_device_init_suspended(dev);
+  err = pm_device_action_run(dev, PM_DEVICE_ACTION_RESUME);
+  if (err < 0) return err;
 
   uint8_t addr;
   uint8_t buff[5];

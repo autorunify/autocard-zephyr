@@ -1,4 +1,5 @@
 #include <zephyr/dt-bindings/gpio/gpio.h>
+#include <zephyr/dt-bindings/gpio/nordic-npm13xx-gpio.h>
 
 &i2c30{
     sensor_hp10m: hp10m@6d {
@@ -7,5 +8,16 @@
         status = "okay";
 
         pd-gpios = <&gpio2 0 GPIO_PULL_UP>;
+    };
+};
+
+&npm1300_gpio {
+    npm1300_gpio_hogs {
+        gpio-hog;
+        gpios = <0 (GPIO_ACTIVE_LOW | GPIO_PULL_UP | NPM13XX_GPIO_DEBOUNCE_ON)>,
+                <1 (GPIO_ACTIVE_LOW | GPIO_PULL_UP | NPM13XX_GPIO_DEBOUNCE_ON)>,
+                <2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP | NPM13XX_GPIO_DEBOUNCE_ON)>,
+                <3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP | NPM13XX_GPIO_DEBOUNCE_ON)>;
+        input;
     };
 };

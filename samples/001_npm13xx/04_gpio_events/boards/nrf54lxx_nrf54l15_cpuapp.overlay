@@ -1,6 +1,9 @@
-
 #include <zephyr/dt-bindings/gpio/gpio.h>
 #include <zephyr/dt-bindings/gpio/nordic-npm13xx-gpio.h>
+
+&npm1300_pmic {
+    long-press-reset = "one-button";
+};
 
 &npm1300_gpio {
     npm1300_gpio_hogs {
