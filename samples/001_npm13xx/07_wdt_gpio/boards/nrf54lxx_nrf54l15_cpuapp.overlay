@@ -1,0 +1,8 @@
+&npm1300_pmic {
+    long-press-reset = "two-button";
+};
+
+&npm1300_wdt{
+    reset-gpios = <&npm1300_gpio 1 0>;
+    status = "okay";
+};
