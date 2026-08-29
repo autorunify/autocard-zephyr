@@ -33,7 +33,7 @@
     pinctrl-0 = <&i2c30_default>;
     pinctrl-1 = <&i2c30_sleep>;
     pinctrl-names = "default", "sleep";
-    clock-frequency = <I2C_BITRATE_STANDARD>;
+    clock-frequency = <I2C_BITRATE_FAST>;
 
     npm1300_pmic: pmic@6b {
         compatible = "nordic,npm1300";
@@ -64,7 +64,7 @@
             };
 
             npm1300_buck2: BUCK2 {
-                regulator-min-microvolt = <3300000>;
+                regulator-min-microvolt = <1000000>;
                 regulator-max-microvolt = <3300000>;
                 regulator-init-microvolt = <3300000>;
                 regulator-boot-on;
