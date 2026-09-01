@@ -1,0 +1,5 @@
+# drivers configuration options
+
+# zephyr-keep-sorted-start
+rsource "argui/Kconfig"
+# zephyr-keep-sorted-stop

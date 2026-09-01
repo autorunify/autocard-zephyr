@@ -1,0 +1,7 @@
+config AUTOCARD_MODULE_MONO_ARGUI
+	bool "argui module"
+	default y
+	depends on LVGL
+	depends on LV_USE_THEME_MONO
+	help
+	  Enable argui module.

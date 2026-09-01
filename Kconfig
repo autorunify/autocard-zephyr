@@ -2,4 +2,5 @@
 
 menu "AutoCard Drivers"
 rsource "drivers/Kconfig"
+rsource "modules/Kconfig"
 endmenu
