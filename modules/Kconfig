@@ -2,4 +2,5 @@
 
 # zephyr-keep-sorted-start
 rsource "argui/Kconfig"
+rsource "bluetooth/mesh/Kconfig"
 # zephyr-keep-sorted-stop

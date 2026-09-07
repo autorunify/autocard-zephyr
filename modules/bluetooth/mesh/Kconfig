@@ -1,0 +1,7 @@
+config AUTOCARD_MODULE_MESH_ARTYPES
+	bool "mesh sensor artypes"
+	default y
+	depends on BT_MESH
+	depends on BT_MESH_SENSOR_SRV
+	help
+	  Enable mesh sensor artypes module.

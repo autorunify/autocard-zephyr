@@ -1,1 +1,2 @@
 add_subdirectory_ifdef(CONFIG_AUTOCARD_MODULE_MONO_ARGUI argui)
+add_subdirectory_ifdef(CONFIG_AUTOCARD_MODULE_MESH_ARTYPES bluetooth/mesh)
