@@ -57,10 +57,15 @@ lv_obj_t* ar_mono_slidelist_button_from(lv_obj_t* slidelist, const char* name);
 #define AR_MONO_SLIDELIST_DEFINE(var, slidemenu)                         \
   lv_obj_t* slideitem_##var = ar_mono_slideitem_create(slidemenu, #var); \
   lv_obj_t* var = ar_mono_slidelist_from(slideitem_##var);
+#define AR_MONO_SLIDELIST_FROM_SLIDEITEM(var, slideitem) \
+  lv_obj_t* var = lv_obj_get_child(slideitem, 0);
 
 #define AR_MONO_SLIDELIST_LABEL_DEFINE(var, slidelist, text)       \
   lv_obj_t* var = ar_mono_slidelist_label_create(slidelist, #var); \
   lv_label_set_text_static(var, text);
+#define AR_MONO_SLIDELIST_LABEL_UPDATE(var, slidelist, text)     \
+  lv_obj_t* var = ar_mono_slidelist_label_from(slidelist, #var); \
+  if (var) lv_label_set_text(var, text);
 
 #define AR_MONO_SLIDELIST_BUTTON_DEFINE(var, slidelist, text, onclicked) \
   lv_obj_t* var = ar_mono_slidelist_button_create(slidelist, #var);      \
