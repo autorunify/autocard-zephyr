@@ -6,6 +6,8 @@ manifest:
       url-base: https://github.com/autorunify
     - name: nrf
       url-base: https://github.com/nrfconnect
+    - name: zephyrproject
+      url-base: https://github.com/zephyrproject-rtos
 
   defaults:
     remote: autocard
@@ -18,6 +20,11 @@ manifest:
       revision: f78eee5544487bed280f351aed6bdace4c242d9e
       west-commands: scripts/west-commands.yml
       import: true
+      clone-depth: 1
+    - name: hal_stm32
+      remote: zephyrproject
+      revision: c9550199186236d610092f4005f8c9bae2a6bfcf
+      path: modules/hal/stm32
       clone-depth: 1
 
   self:
